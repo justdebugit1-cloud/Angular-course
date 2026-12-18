@@ -1,0 +1,24 @@
+<article class="card" [class.sold-out]="product().stock === 0">
+  <img [src]="product().imageUrl" [alt]="product().name" />
+
+  <header>
+    <h3>{{ product().name }}</h3>
+    <span class="badge">{{ product().category }}</span>
+  </header>
+
+  <p>{{ product().description }}</p>
+  <strong class="price">{{ product().price | currency }}</strong>
+
+  @if (product().stock === 0) {
+    <span class="stock out">Out of stock</span>
+  } @else if (product().stock < 5) {
+    <span class="stock low">Only {{ product().stock }} left!</span>
+  } @else {
+    <span class="stock">{{ product().stock }} in stock</span>
+  }
+
+  <button (click)="onAdd()" [disabled]="product().stock === 0">
+    Add to cart
+  </button>
+</article>
+

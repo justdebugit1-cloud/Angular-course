@@ -1,0 +1,20 @@
+<h2>Products</h2>
+<p>&#128722; {{ cartCount() }} items · Total: {{ cartTotal() | currency }}</p>
+
+<div class="filters">
+  @for (c of ['All', 'Electronics', 'Fashion', 'Home']; track c) {
+    <button (click)="filter.set($any(c))" [class.active]="filter() === c">{{ c }} </button>
+  }
+  <button (click)="sort.set('low')">Price ↑</button>
+  <button (click)="sort.set('high')">Price ↓</button>
+</div>
+
+<div class="grid">
+  @for (product of visibleProducts(); track product.id) {
+    <app-product-card [product]="product" (addToCart)="onAddToCart($event)" />
+  } @empty {
+    <p>No products in this category.</p>
+  }
+</div>
+
+

@@ -17,20 +17,16 @@ m.ProductDetail),
     loadComponent: () =>
       import('./features/cart/cart-page/cart-page').then(m => m.CartPage),
   },
-  {
-    path: 'checkout',
-    loadComponent: () =>
-      import('./features/checkout/checkout').then(m => m.Checkout),
+   {
+  path: 'checkout',
+  canActivate: [cartNotEmptyGuard],
+  loadComponent: () =>
+    import('./features/checkout/checkout').then(m => m.Checkout)
   },
   {
     path: '**',
     loadComponent: () =>
       import('./shared/not-found/not-found').then(m => m.NotFound),
-  },
- {
-  path: 'checkout',
-  canActivate: [cartNotEmptyGuard],
-  loadComponent: () =>
-    import('./features/checkout/checkout').then(m => m.Checkout)
-}
+  }
+
 ];

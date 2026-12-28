@@ -1,0 +1,9 @@
+@if (product(); as p) {
+<img [src]="p.imageUrl" [alt]="p.name" />
+<h2>{{ p.name }}</h2>
+<p>{{ p.description }}</p>
+<strong>{{ p.price | currency }}</strong>
+<button (click)="cart.add(p)" [disabled]="p.stock === 0">Add to cart</button>
+} @else {
+<p>Product not found. <a routerLink="/products">Back to shop</a></p>
+}

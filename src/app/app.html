@@ -1,2 +1,10 @@
-<h1>ShopEasy</h1>
-<app-product-list></app-product-list>
+<nav>
+<a routerLink="/products" class="logo">ShopEasy</a>
+<a routerLink="/products" routerLinkActive="active">Products</a>
+<a routerLink="/cart" routerLinkActive="active">
+Cart <span class="badge">{{ cart.count() }}</span>
+</a>
+</nav>
+<main>
+<router-outlet />
+</main>

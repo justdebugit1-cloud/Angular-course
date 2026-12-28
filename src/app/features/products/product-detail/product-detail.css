@@ -1,0 +1,11 @@
+p {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 48px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  text-align: center;
+}

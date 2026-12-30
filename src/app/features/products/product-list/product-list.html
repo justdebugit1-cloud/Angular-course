@@ -1,3 +1,5 @@
+@if (loading()) { <p>Loading products...</p> }
+
 <h2>Products</h2>
 <p>&#128722; {{ cart.count() }} items · Total: {{ cart.total() | currency }}</p>
 

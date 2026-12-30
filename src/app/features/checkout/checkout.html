@@ -1,1 +1,57 @@
-<p>checkout works!</p>
+@if (orderPlaced()) {
+  <h2>🎉 Thank you! Your order is placed.</h2>
+} @else {
+  <h2>Checkout</h2>
+  <p>{{ cart.count() }} items · Total: <strong>{{ cart.total() | currency }}</strong></p>
+
+  <form [formGroup]="form" (ngSubmit)="placeOrder()">
+    <label>
+      Full name
+      <input formControlName="fullName" />
+    </label>
+    @if (form.controls.fullName.touched && form.controls.fullName.errors; as errors) {
+      <small class="error">
+        @if (errors['required']) { Name is required. }
+        @if (errors['minlength']) { At least 3 characters, please. }
+      </small>
+    }
+
+    <label>
+      Email
+      <input type="email" formControlName="email" />
+    </label>
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <small class="error">Please enter a valid email. We'll send your receipt there.</small>
+    }
+
+    <label>
+      Address
+      <textarea formControlName="address" rows="3"></textarea>
+    </label>
+
+    <label>City <input formControlName="city" /></label>
+
+    <label>Postal code <input formControlName="postalCode" /></label>
+    @if (form.controls.postalCode.touched && form.controls.postalCode.hasError('pattern')) {
+      <small class="error">That postal code doesn't look right.</small>
+    }
+
+    <label>Delivery date <input type="date" formControlName="deliveryDate" /></label>
+    @if (form.controls.deliveryDate.hasError('pastDate')) {
+    <small class="error">We can't deliver in the past. Yet.</small>
+    }
+
+
+    <label>
+      Payment method
+      <select formControlName="paymentMethod">
+        <option>Card</option>
+        <option>PayPal</option>
+        <option>Cash on delivery</option>
+      </select>
+    </label>
+
+    <button type="submit" [disabled]="form.invalid || placing()">{{ placing() ? 'Placing order...' : 'Place order' }}</button>
+  </form>
+}
+

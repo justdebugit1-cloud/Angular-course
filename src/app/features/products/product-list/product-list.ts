@@ -22,9 +22,12 @@ constructor() {
 private productService = inject(ProductService);
 cart = inject(CartService);
 products = this.productService.products;
+loading = this.productService.loading;
+
 onAddToCart(product: Product) {
-this.cart.add(product);
+  this.cart.add(product);
 }
+
 filter = signal<Category | 'All'>('All');
 sort = signal<'none' | 'low' | 'high'>('none');
 

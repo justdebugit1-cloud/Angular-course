@@ -1,59 +1,127 @@
-# ShopEasy
+# ShopEasy: Angular Course Project
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+ShopEasy is a small online shop built step by step during the course. The frontend is **Angular 22** with **NgRx**, and the backend is an **ASP.NET Core (.NET 10)** API with a **MySQL** database.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Product list with category filters and price sorting
+- Product detail page
+- Shopping cart that is still there after a page refresh
+- Checkout form with validation
+- Route guard that blocks checkout when the cart is empty
+- Order history
+- Stock levels that go down when an order is placed
 
-```bash
-ng serve
-```
+## Course modules
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Each module has its own branch, so you can start from any point in the course.
 
-## Code scaffolding
+| Branch | What you learn | Needs the API? |
+| --- | --- | --- |
+| `01-setup` | Creating the project | No |
+| `02-component` | Components: the product card | No |
+| `03-Signals` | Signals and the product list | No |
+| `04-Routing` | Routing, services and guards | No |
+| `06-http-dotnet` | Forms, HTTP and the .NET API | Yes |
+| `07-ngrx` | State management with NgRx (complete app) | Yes |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Prerequisites
 
-```bash
-ng generate component component-name
-```
+| Tool | Version | Needed for |
+| --- | --- | --- |
+| [Git](https://git-scm.com/downloads) | Any recent version | Downloading the code |
+| [Node.js](https://nodejs.org/) | 22.22.3+, 24.15+ or 26+ | Frontend |
+| [.NET SDK](https://dotnet.microsoft.com/download) | 10.0 or later, with the .NET 10 runtime | Backend |
+| [MySQL Server](https://dev.mysql.com/downloads/mysql/) | 8.0 or later | Backend |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+You don't need to install the Angular CLI globally. The project includes it.
 
-```bash
-ng generate --help
-```
+## Download
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Clone the complete app:
 
 ```bash
-ng e2e
+git clone -b 07-ngrx https://github.com/justdebugit1-cloud/Angular-course.git
+cd Angular-course
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+No Git? On the GitHub page, pick a branch, then choose **Code → Download ZIP** and extract it.
 
-## Additional Resources
+To move to another module:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+git switch 03-Signals
+npm install
+```
+
+## Install and run
+
+### 1. Backend (branches `06-http-dotnet` and `07-ngrx`)
+
+The API is in a separate repository, [ShopApi](https://github.com/justdebugit1-cloud/ShopApi). Clone it **outside** the `Angular-course` folder:
+
+```bash
+git clone https://github.com/justdebugit1-cloud/ShopApi.git
+cd ShopApi
+```
+
+Make sure MySQL is running. Then save your connection string, replacing `YOUR_PASSWORD` with your MySQL password:
+
+```bash
+dotnet user-secrets set "ConnectionStrings:Default" "server=localhost;port=3306;database=shopeasy;user=root;password=YOUR_PASSWORD"
+```
+
+User secrets stay on your computer and are never committed to Git.
+
+Install the Entity Framework tool (once per computer), create the database and start the API:
+
+```bash
+dotnet tool install --global dotnet-ef --version "9.*"
+dotnet ef database update
+dotnet run
+```
+
+The database is created with four sample products. The API runs at `http://localhost:5003`. To check it, open <http://localhost:5003/api/products>.
+
+### 2. Frontend
+
+In a second terminal, from the `Angular-course` folder:
+
+```bash
+npm install
+npm start
+```
+
+Open <http://localhost:4200>. Keep the API running while you use the app.
+
+## API endpoints
+
+| Method | URL | Description |
+| --- | --- | --- |
+| GET | `/api/products` | All products |
+| GET | `/api/products/{id}` | One product |
+| GET | `/api/orders` | All orders, newest first |
+| POST | `/api/orders` | Place an order |
+
+## Project structure
+
+```text
+src/
+├── app/
+│   ├── core/        HTTP error interceptor
+│   ├── features/    products, cart, checkout, orders
+│   ├── shared/      not-found page
+│   └── store/       NgRx actions, reducers and effects
+├── environment/     API address
+└── styles.css       Global theme
+```
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| "Something went wrong" pop-up, or no products | The API is running, and `apiUrl` in `src/environment/environment.ts` is `http://localhost:5003/api` |
+| API stops with a database error | MySQL is running and the password in your connection string is correct |
+| `dotnet ef` is not recognised | Close and reopen the terminal after installing the tool |
+| Browser shows a CORS error | Open the app on port `4200`. The API only accepts `http://localhost:4200` |
+| `npm install` fails or warns about the Node version | Run `node -v` and compare it with the prerequisites |

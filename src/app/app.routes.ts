@@ -24,6 +24,11 @@ m.ProductDetail),
     import('./features/checkout/checkout').then(m => m.Checkout)
   },
   {
+  path: 'orders',
+  loadComponent: () =>
+  import('./features/orders/order-history/order-history').then(m => m.OrderHistory),
+  },
+  {
     path: '**',
     loadComponent: () =>
       import('./shared/not-found/not-found').then(m => m.NotFound),

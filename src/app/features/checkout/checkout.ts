@@ -6,6 +6,9 @@ import { CartService } from '../cart/cart.service';
 import { notInPast } from './not-in-past.validator';
 import { OrderService } from './order.service';
 import { throwError } from 'rxjs/internal/observable/throwError';
+import { OrderActions } from '../../store/shop.action';
+import { orderFeature } from '../../store/order.feature';
+import { Store } from '@ngrx/store';
 
 @Component({
   imports: [ReactiveFormsModule, CurrencyPipe],
@@ -18,7 +21,9 @@ export class Checkout {
   cart = inject(CartService);
   orderPlaced =signal(false);
   private orderService = inject(OrderService);
-  placing = signal(false);
+
+  private store = inject(Store);
+  placing = this.store.selectSignal(orderFeature.selectPlacing);
 
    form = this.fb.group({
     fullName: ['', [Validators.required, Validators.minLength(3)]],
@@ -35,23 +40,15 @@ export class Checkout {
       this.form.markAllAsTouched();
       return;
     }
-   const { fullName, ...rest } = this.form.getRawValue();
-      const request: CreateOrderRequest = {
+  const { fullName, ...rest } = this.form.getRawValue();
+  this.store.dispatch(OrderActions.placeOrder({
+      request: {
       customerName: fullName,
       ...rest,
-      items: this.cart.items().map(i => ({ productId: i.product.id, quantity: i.quantity
-      })),
-    };
-   
-    this.placing.set(true);
-    this.orderService.placeOrder(request).subscribe({
-      next: () => {
-      this.cart.clear();
-      this.orderPlaced.set(true);
-      },
-      error: () => this.placing.set(false),
-      });
-    }
+      items: this.cart.items().map(i => ({ productId: i.product.id, quantity: i.quantity })),
+    },
+}));
 
+  }
 }
 

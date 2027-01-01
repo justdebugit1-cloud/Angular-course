@@ -1,0 +1,14 @@
+<h2>My orders</h2>
+@if (loading()) { <p>Loading orders...</p> }
+
+@for (order of orders(); track order.id) {
+    <section class="order">
+        <h3>Order #{{ order.id }} · {{ order.createdAt | date: 'medium' }}</h3>
+            @for (item of order.items; track item.productId) {
+                <p>{{ item.quantity }} × {{ item.productName }} — {{ item.unitPrice * item.quantity | currency }}</p>
+            }
+        <strong>Total: {{ order.total | currency }}</strong>
+    </section>
+} @empty {
+<p>No orders yet. Your wallet says thank you.</p>
+}
